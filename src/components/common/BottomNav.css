@@ -1,0 +1,58 @@
+/* BottomNav specific styles */
+.bottom-nav {
+  background: rgba(255, 255, 255, 0.7) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08) !important;
+}
+
+.dark .bottom-nav {
+  background: rgba(15, 23, 42, 0.7) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+}
+
+.nav-item {
+  transition: all 0.3s ease-out;
+}
+
+.dark .bottom-nav .nav-item {
+  color: #cbd5e1;
+}
+
+.dark .bottom-nav .nav-item:hover {
+  color: #5eead4;
+}
+
+.dark .bottom-nav .nav-item[data-active="true"] {
+  background: linear-gradient(135deg, rgba(13, 148, 136, 0.25) 0%, rgba(20, 184, 166, 0.25) 100%);
+  color: #5eead4;
+}
+
+.dark .bottom-nav .nav-item[data-emergency-active="true"]:not([data-active="true"]) {
+  background-color: rgb(127 29 29 / 0.35);
+  border-color: #7f1d1d;
+  color: #fca5a5;
+}
+
+.nav-item:active {
+  transform: translateY(0);
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scroll-gradient {
+  -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
+  mask-image: linear-gradient(to right, black 85%, transparent 100%);
+}
