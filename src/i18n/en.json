@@ -694,7 +694,9 @@
     "viewPrivacy": "View Privacy Policy",
     "replayTour": "Replay Welcome Tour",
     "clearAlerts": "Clear Incident Alert History Cache",
-    "logout": "Logout"
+    "logout": "Logout",
+    "speedJumpAlert": "Sudden Speed Alert",
+    "speedJumpAlertDescription": "If your speed suddenly jumps from walking to vehicle speed, the app asks if you are OK and alerts your guardians if you do not answer."
   },
   "profile": {
     "userProfile": "User Profile",
@@ -1069,5 +1071,11 @@
     "methodShake": "Simulated Shake-to-SOS Gesture",
     "methodVolume": "Simulated Triple Volume Button Click",
     "methodVoice": "Voice Codeword Trigger"
+  },
+  "speedJump": {
+    "title": "Are you OK?",
+    "body": "Your speed suddenly increased. Tap the button if you are OK, otherwise your guardians will be notified.",
+    "countdown": "Guardians will be notified in {{seconds}}s",
+    "imOk": "I'm OK"
   }
 }

@@ -109,6 +109,7 @@ export const defaultSettings: AppSettings = {
   aiAutoAssessIntervalMin: 15,
   voiceTriggerEnabled: false,
   voiceTriggerCodeword: "help me guardian",
+  speedJumpAlertEnabled: false,
   permissions: {
     camera: true,
     microphone: true,

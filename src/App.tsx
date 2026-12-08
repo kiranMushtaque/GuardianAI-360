@@ -16,6 +16,7 @@ import { ProfileScreen } from "./components/profile/ProfileScreen";
 import { PrivacyPolicyScreen } from "./components/legal/PrivacyPolicyScreen";
 import { EmergencyModeScreen } from "./components/emergency/EmergencyModeScreen";
 import { CheckInConfirmationDialog } from "./components/emergency/CheckInConfirmationDialog";
+import { SpeedJumpDialog } from "./components/emergency/SpeedJumpDialog";
 import { AIAgentsScreen } from "./components/ai/AIAgentsScreen";
 import { SettingsScreen } from "./components/settings/SettingsScreen";
 import { AIGuardianDrawer } from "./components/ai/AIGuardianDrawer";
@@ -227,6 +228,7 @@ const MainAppContent: React.FC = () => {
               SOS dispatch. User must confirm "I'm OK" or any tap counts as
               activity and cancels the alert. */}
           <CheckInConfirmationDialog />
+          <SpeedJumpDialog />
 
           {/* ── GUARDIAN SOS ALERT MODAL ── Real-time cross-account emergency banner */}
           {watchedIncidentAlert && watchedIncidentAlert.status === "DISPATCHED" && (

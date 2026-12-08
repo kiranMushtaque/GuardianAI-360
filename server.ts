@@ -1916,10 +1916,14 @@ async function createApp() {
     if (uniqueTokens.length > 0 && firebaseAdminApp) {
       const isExit = eventType === "GEOFENCE_EXIT";
       // Non-critical title — explicitly NOT a CRITICAL SOS wording.
-      const title = isExit
+      let title = isExit
         ? `📍 ${senderName} left ${zoneName || "a safe zone"}`
         : `📍 ${senderName} entered ${zoneName || "a safe zone"}`;
-      const body = `${isExit ? "Exited" : "Entered"} at ${location || "current location"}. Tap to view live location.`;
+      let body = `${isExit ? "Exited" : "Entered"} at ${location || "current location"}. Tap to view live location.`;
+      if (eventType === "SPEED_JUMP") {
+        title = `⚠️ ${senderName}: sudden speed increase`;
+        body = `${senderName} was moving slowly and is now moving fast near ${location || "an unknown location"}, and did not confirm they are OK. Tap to view live location.`;
+      }
 
       const message = {
         notification: { title, body },
@@ -1941,6 +1945,10 @@ async function createApp() {
         // so it is a quiet push unless the user is actively in the app.
         android: { priority: "normal" as const },
         apns: { headers: { "apns-priority": "5" } },
+        // SPEED_JUMP: louder web push (stays on screen, vibrates, high urgency)
+        webpush: eventType === "SPEED_JUMP"
+          ? { headers: { Urgency: "high" }, notification: { requireInteraction: true, vibrate: [300, 150, 300, 150, 300] } }
+          : undefined,
         tokens: uniqueTokens,
       };
 

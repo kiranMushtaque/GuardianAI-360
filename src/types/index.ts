@@ -146,6 +146,7 @@ export interface AppSettings {
   aiAutoAssessIntervalMin: number;
   voiceTriggerEnabled: boolean;
   voiceTriggerCodeword: string;
+  speedJumpAlertEnabled?: boolean;
   permissions: {
     camera: boolean;
     microphone: boolean;

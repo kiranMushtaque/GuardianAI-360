@@ -180,6 +180,33 @@ export const SettingsScreen: React.FC = () => {
             </div>
           )}
 
+          {/* Speed Jump Alert Toggle */}
+          <div className="flex items-center justify-between w-full py-4 border-b border-black/5 dark:border-white/5 last:border-0">
+            <div className="flex items-center space-x-3 flex-1 min-w-0">
+              <div className="flex-1 min-w-0">
+                <div className="font-bold text-xs text-primary break-words">{t("settings.speedJumpAlert")}</div>
+                <div className="text-[11px] text-text-muted break-words">{t("settings.speedJumpAlertDescription")}</div>
+              </div>
+            </div>
+            <div className="shrink-0 ml-4">
+              <button
+                type="button"
+                role="switch"
+                aria-checked={Boolean(settings.speedJumpAlertEnabled)}
+                onClick={() => updateSettings({ speedJumpAlertEnabled: !settings.speedJumpAlertEnabled })}
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
+                  settings.speedJumpAlertEnabled ? "bg-teal-500" : "bg-gray-300 dark:bg-gray-600"
+                }`}
+              >
+                <span
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+                    settings.speedJumpAlertEnabled ? "translate-x-5" : "translate-x-0.5"
+                  }`}
+                />
+              </button>
+            </div>
+          </div>
+
           {/* Language Toggle */}
           <div className="flex items-center justify-between w-full py-4 border-b border-black/5 dark:border-white/5 last:border-0">
             <div className="flex items-center space-x-3 flex-1 min-w-0">
